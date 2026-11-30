@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-
+import { roleGuard } from './guards/role.guard';
 export const routes: Routes = [
   {
     path: '',
@@ -149,6 +149,35 @@ export const routes: Routes = [
       },
       {
         path: 'admin',
+        loadChildren: () => import('./features/admin/admin.routes').then((m) => m.Admin_routes),
+      },
+    ],
+  }, // Role areas (lazy loaded children)
+  {
+    path: '',
+    loadComponent: () =>
+      import('./layouts/dashboard-layout/dashboard-layout').then((m) => m.DashboardLayout),
+    children: [
+      {
+        path: 'student',
+        canActivate: [roleGuard('student')],
+        loadChildren: () =>
+          import('./features/student/student.routes').then((m) => m.Student_routes),
+      },
+      {
+        path: 'parent',
+        canActivate: [roleGuard('parent')],
+        loadChildren: () => import('./features/parent/parent.routes').then((m) => m.parent_routes),
+      },
+      {
+        path: 'instructor',
+        canActivate: [roleGuard('instructor')],
+        loadChildren: () =>
+          import('./features/instructor/instructor.routes').then((m) => m.instructor_routes),
+      },
+      {
+        path: 'admin',
+        canActivate: [roleGuard('admin')],
         loadChildren: () => import('./features/admin/admin.routes').then((m) => m.Admin_routes),
       },
     ],

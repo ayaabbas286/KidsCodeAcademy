@@ -1,1 +1,142 @@
-<p>dashboard works!</p>
+<section class="welcome">
+  <div class="welcome-text">
+    <h1><span>👋</span> مرحباً، {{ name }}</h1>
+    <p>واصل رحلتك في عالم البرمجة!</p>
+  </div>
+</section>
+
+<!-- Current program -->
+<section class="program-card">
+  <small>برنامجي الحالي • {{ program.level }}</small>
+
+  <h2>{{ program.title }}</h2>
+
+  <div class="progress">
+    <div class="progress-bar"><span [style.width.%]="program.progress"></span></div>
+    <em>{{ program.progress }}%</em>
+  </div>
+
+  <div class="next-lesson">
+    <i class="pi pi-play-circle"></i>
+    الدرس القادم: {{ program.nextLesson }}
+  </div>
+</section>
+
+<div class="stats-grid">
+  @for (s of stats; track s.title) {
+    <div class="stat-card" [class]="s.theme">
+      <div class="stat-icon"><i [class]="s.icon"></i></div>
+
+      <div class="stat-text">
+        <span class="stat-title">{{ s.title }}</span>
+        <strong>{{ s.value }}</strong>
+        <small>{{ s.note }}</small>
+      </div>
+    </div>
+  }
+</div>
+
+<div class="row equal">
+  <!-- Next session -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-video"></i> الحصة القادمة</h2>
+        <p>لا تفوّت موعدك</p>
+      </div>
+
+      <a class="link-pill" routerLink="/student/sessions">
+        كل الحصص <i class="pi pi-arrow-left"></i>
+      </a>
+    </div>
+
+    <div class="list-item">
+      <div class="list-icon"><i class="pi pi-clock"></i></div>
+
+      <div class="list-body">
+        <strong>{{ nextSession.title }}</strong>
+        <span>{{ nextSession.day }} • {{ nextSession.time }} • {{ nextSession.instructor }}</span>
+      </div>
+
+      <button type="button" class="action-btn">انضم الآن</button>
+    </div>
+  </section>
+
+  <!-- Homework -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-pencil"></i> الواجبات</h2>
+        <p>واجباتك الأخيرة</p>
+      </div>
+
+      <a class="link-pill" routerLink="/student/homework">
+        عرض الكل <i class="pi pi-arrow-left"></i>
+      </a>
+    </div>
+
+    <div class="list">
+      @for (h of homework; track h.title) {
+        <div class="list-item">
+          <div class="list-icon"><i class="pi pi-file-edit"></i></div>
+
+          <div class="list-body">
+            <strong>{{ h.title }}</strong>
+            <span>{{ h.due }}</span>
+          </div>
+
+          <span class="status" [class]="h.status">
+            {{ h.status === 'active' ? 'تم التسليم' : 'مطلوب' }}
+          </span>
+        </div>
+      }
+    </div>
+  </section>
+</div>
+
+<div class="row equal">
+  <!-- Projects -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-folder-open"></i> مشاريعي</h2>
+        <p>ما أنجزته حتى الآن</p>
+      </div>
+    </div>
+
+    <div class="list">
+      @for (p of projects; track p.title) {
+        <div class="list-item">
+          <div class="list-icon"><i class="pi pi-code"></i></div>
+
+          <div class="list-body">
+            <strong>{{ p.title }}</strong>
+          </div>
+
+          <span class="status" [class]="p.done ? 'active' : 'review'">
+            {{ p.done ? 'مكتمل' : 'قيد التنفيذ' }}
+          </span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Badges -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-star"></i> شاراتي</h2>
+        <p>الشارات التي حصلت عليها</p>
+      </div>
+    </div>
+
+    <div class="badges">
+      @for (b of badges; track b.title) {
+        <div class="badge">
+          <i [class]="b.icon"></i>
+          <span>{{ b.title }}</span>
+        </div>
+      }
+    </div>
+  </section>
+</div>

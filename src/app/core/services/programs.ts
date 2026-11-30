@@ -60,7 +60,7 @@ export class Programs {
           icon: 'pi pi-star',
         },
       ],
-
+      level: 'تمهيدي',
       requirements: {
         previousExperience: 'لا يحتاج الطفل إلى أي خبرة سابقة، فالبرنامج مناسب للمبتدئين تمامًا.',
 
@@ -85,7 +85,7 @@ export class Programs {
       projectsCount: 3,
       theme: 'green',
       classStyle: 'beginner',
-
+      level: 'مبتدئ',
       image: 'assets/images/programs/beginner.png',
       price: 1500,
       featuresImage: 'assets/images/programsFeatures/ScratchJr.png',
@@ -215,6 +215,7 @@ export class Programs {
 
         technologies: ['HTML', 'CSS', 'أساسيات تصميم صفحات الويب', 'بناء مشاريع تفاعلية'],
       },
+      level: 'متوسط',
     },
     {
       title: 'المبرمج المحترف',
@@ -289,6 +290,7 @@ export class Programs {
 
         technologies: ['HTML', 'CSS', 'JavaScript', 'أساسيات تطوير الويب', 'إنشاء مشاريع عملية'],
       },
+      level: 'متقدم',
     },
   ];
 

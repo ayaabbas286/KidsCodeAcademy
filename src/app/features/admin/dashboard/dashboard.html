@@ -1,1 +1,181 @@
-<p>dashboard works!</p>
+<!-- Welcome banner -->
+<section class="welcome">
+  <div class="welcome-text">
+    <h1><span>👋</span> صباح الخير، {{ name }}</h1>
+    <p>إليك ملخص أداء الأكاديمية اليوم.</p>
+  </div>
+
+  <img class="welcome-img" src="assets/images/illustrations/admin-hero.png" alt="" />
+</section>
+
+<!-- Stat cards -->
+<div class="stats-grid">
+  @for (s of stats; track s.title) {
+    <div class="stat-card" [class]="s.theme">
+      <div class="stat-icon"><i [class]="s.icon"></i></div>
+
+      <div class="stat-text">
+        <span class="stat-title">{{ s.title }}</span>
+        <strong>{{ s.value }}</strong>
+        <small>{{ s.note }}</small>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Charts -->
+<div class="row charts">
+  <!-- Student growth -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-chart-bar"></i> نمو الطلاب</h2>
+        <p>إحصائيات تسجيل الطلاب خلال العام</p>
+      </div>
+    </div>
+
+    <div class="growth-body">
+      <div class="chart">
+        <div class="y-axis">
+          @for (y of yAxis; track y) {
+            <span>{{ y }}</span>
+          }
+        </div>
+
+        <div class="chart-main">
+          <div class="plot">
+            @for (m of months; track m.label) {
+              <div class="bar-col">
+                <div class="bar" [style.height.%]="m.value"></div>
+              </div>
+            }
+          </div>
+
+          <div class="x-axis">
+            @for (m of months; track m.label) {
+              <span>{{ m.label }}</span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="summary">
+        <span class="year-pill">هذا العام</span>
+        <strong>248</strong>
+        <span>طالب</span>
+        <em>↑ 12.5%</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- Distribution -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-chart-pie"></i> توزيع الطلاب</h2>
+        <p>حسب البرامج التعليمية</p>
+      </div>
+    </div>
+
+    <div class="dist-body">
+      <div class="donut" [style.background]="donutGradient">
+        <div class="donut-center">
+          <strong>248</strong>
+          <span>طالب</span>
+        </div>
+      </div>
+
+      <ul class="legend">
+        @for (d of distribution; track d.label) {
+          <li>
+            <span class="dot" [style.background]="d.color"></span>
+            <span class="legend-label">{{ d.label }}</span>
+            <b>{{ d.percent }}%</b>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- Tables -->
+<div class="row tables">
+  <!-- Latest students -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-users"></i> أحدث الطلاب</h2>
+        <p>آخر الطلاب المسجلين في الأكاديمية</p>
+      </div>
+
+      <a class="link-pill" routerLink="/admin/students">
+        عرض الكل <i class="pi pi-arrow-left"></i>
+      </a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الطالب</th>
+            <th>البرنامج</th>
+            <th>تاريخ التسجيل</th>
+            <th>الحالة</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (s of latestStudents; track s.name) {
+            <tr>
+              <td>
+                <div class="student">
+                  <span class="mini-avatar" [style.background]="s.color">{{ s.initials }}</span>
+                  {{ s.name }}
+                </div>
+              </td>
+              <td>{{ s.program }}</td>
+              <td>{{ s.date }}</td>
+              <td>
+                <span class="status" [class]="s.status">
+                  {{ s.status === 'active' ? 'نشط' : 'قيد المراجعة' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Upcoming sessions -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-calendar"></i> الحصص القادمة</h2>
+        <p>جدول الحصص اليوم</p>
+      </div>
+
+      <a class="link-pill" routerLink="/admin/groups">
+        الجدول <i class="pi pi-arrow-left"></i>
+      </a>
+    </div>
+
+    <div class="sessions">
+      @for (s of upcomingSessions; track s.time) {
+        <div class="session" [class]="s.theme">
+          <div class="session-icon"><i class="pi pi-users"></i></div>
+
+          <div class="session-body">
+            <strong>{{ s.title }}</strong>
+            <span>{{ s.instructor }}</span>
+          </div>
+
+          <div class="session-time">
+            <strong>{{ s.time }}</strong>
+            <span>اليوم</span>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</div>

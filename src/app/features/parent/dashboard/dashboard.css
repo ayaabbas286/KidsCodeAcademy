@@ -1,0 +1,47 @@
+.children-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.child-card {
+  padding: 18px;
+  border-radius: 16px;
+  background: #faf9ff;
+  border: 1px solid #eee9fb;
+}
+
+.child-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.child-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.child-head strong {
+  display: block;
+  font-size: 16px;
+}
+
+.child-head span {
+  font-size: 13px;
+  color: #77738f;
+}
+
+.child-card p {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: #77738f;
+}

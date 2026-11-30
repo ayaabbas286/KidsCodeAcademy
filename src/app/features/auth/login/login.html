@@ -45,9 +45,13 @@
           </label>
           <a routerLink="/forgot-password" class="forgot">نسيت كلمة المرور؟</a>
         </div>
+
         <button type="submit" class="submit-btn">
           تسجيل الدخول <i class="pi pi-arrow-left"></i>
         </button>
+        @if (loginError()) {
+          <p class="error-message">البريد الإلكتروني أو كلمة المرور غير صحيحة</p>
+        }
         <div class="divider"><span>أو</span></div>
 
         <button type="button" class="google-btn">

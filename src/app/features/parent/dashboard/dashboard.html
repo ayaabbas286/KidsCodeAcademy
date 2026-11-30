@@ -1,1 +1,121 @@
-<p>dashboard works!</p>
+<section class="welcome">
+  <div class="welcome-text">
+    <h1><span>👋</span> أهلاً، {{ name }}</h1>
+    <p>تابع تقدم أبنائك وحصصهم القادمة.</p>
+  </div>
+</section>
+
+<div class="stats-grid">
+  @for (s of stats; track s.title) {
+    <div class="stat-card" [class]="s.theme">
+      <div class="stat-icon"><i [class]="s.icon"></i></div>
+
+      <div class="stat-text">
+        <span class="stat-title">{{ s.title }}</span>
+        <strong>{{ s.value }}</strong>
+        <small>{{ s.note }}</small>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Children -->
+<div class="row">
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-users"></i> أبنائي</h2>
+        <p>تقدم كل طفل في برنامجه</p>
+      </div>
+    </div>
+
+    <div class="children-grid">
+      @for (c of children; track c.name) {
+        <div class="child-card">
+          <div class="child-head">
+            <span class="child-avatar" [style.background]="c.color">{{ c.initials }}</span>
+
+            <div>
+              <strong>{{ c.name }}</strong>
+              <span>{{ c.age }} سنوات • {{ c.program }}</span>
+            </div>
+          </div>
+
+          <div class="progress">
+            <div class="progress-bar"><span [style.width.%]="c.progress"></span></div>
+            <em>{{ c.progress }}%</em>
+          </div>
+
+          <p><i class="pi pi-calendar"></i> الحصة القادمة: {{ c.next }}</p>
+        </div>
+      }
+    </div>
+  </section>
+</div>
+
+<div class="row equal">
+  <!-- Sessions -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-calendar"></i> الحصص القادمة</h2>
+        <p>حصص أبنائك القادمة</p>
+      </div>
+    </div>
+
+    <div class="sessions">
+      @for (s of sessions; track s.title) {
+        <div class="session" [class]="s.theme">
+          <div class="session-icon"><i class="pi pi-video"></i></div>
+
+          <div class="session-body">
+            <strong>{{ s.title }}</strong>
+            <span>{{ s.who }}</span>
+          </div>
+
+          <div class="session-time">
+            <strong>{{ s.time }}</strong>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Payments -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-wallet"></i> المدفوعات</h2>
+        <p>حالة الدفع لكل برنامج</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الطفل</th>
+            <th>البرنامج</th>
+            <th>المبلغ</th>
+            <th>الحالة</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (p of payments; track p.child) {
+            <tr>
+              <td>{{ p.child }}</td>
+              <td>{{ p.program }}</td>
+              <td>{{ p.amount }} جنيه</td>
+              <td>
+                <span class="status" [class]="p.status">
+                  {{ p.status === 'active' ? 'مدفوع' : 'معلّق' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

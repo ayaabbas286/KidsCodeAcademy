@@ -1,1 +1,127 @@
-<p>dashboard works!</p>
+<section class="welcome">
+  <div class="welcome-text">
+    <h1><span>👋</span> أهلاً، {{ name }}</h1>
+    <p>إليك جدول حصصك وطلابك اليوم.</p>
+  </div>
+</section>
+
+<div class="stats-grid">
+  @for (s of stats; track s.title) {
+    <div class="stat-card" [class]="s.theme">
+      <div class="stat-icon"><i [class]="s.icon"></i></div>
+
+      <div class="stat-text">
+        <span class="stat-title">{{ s.title }}</span>
+        <strong>{{ s.value }}</strong>
+        <small>{{ s.note }}</small>
+      </div>
+    </div>
+  }
+</div>
+
+<div class="row tables">
+  <!-- Students progress -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-users"></i> تقدم الطلاب</h2>
+        <p>مستوى تقدم طلابك في البرنامج</p>
+      </div>
+
+      <a class="link-pill" routerLink="/instructor/groups">
+        عرض الكل <i class="pi pi-arrow-left"></i>
+      </a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الطالب</th>
+            <th>المجموعة</th>
+            <th>التقدم</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (s of students; track s.name) {
+            <tr>
+              <td>
+                <div class="student">
+                  <span class="mini-avatar" [style.background]="s.color">{{ s.initials }}</span>
+                  {{ s.name }}
+                </div>
+              </td>
+              <td>{{ s.group }}</td>
+              <td>
+                <div class="progress">
+                  <div class="progress-bar"><span [style.width.%]="s.progress"></span></div>
+                  <em>{{ s.progress }}%</em>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Today's sessions -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-calendar"></i> حصص اليوم</h2>
+        <p>جدول حصصك اليوم</p>
+      </div>
+    </div>
+
+    <div class="sessions">
+      @for (s of todaySessions; track s.time) {
+        <div class="session" [class]="s.theme">
+          <div class="session-icon"><i class="pi pi-video"></i></div>
+
+          <div class="session-body">
+            <strong>{{ s.title }}</strong>
+            <span>{{ s.group }}</span>
+          </div>
+
+          <div class="session-time">
+            <strong>{{ s.time }}</strong>
+            <span>اليوم</span>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</div>
+
+<!-- Homework -->
+<div class="row">
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2><i class="pi pi-pencil"></i> واجبات بانتظار التصحيح</h2>
+        <p>الواجبات التي سلّمها الطلاب</p>
+      </div>
+
+      <a class="link-pill" routerLink="/instructor/homework">
+        عرض الكل <i class="pi pi-arrow-left"></i>
+      </a>
+    </div>
+
+    <div class="list">
+      @for (h of homework; track h.title) {
+        <div class="list-item">
+          <div class="list-icon"><i class="pi pi-file-edit"></i></div>
+
+          <div class="list-body">
+            <strong>{{ h.title }}</strong>
+            <span>{{ h.group }} • سلّم {{ h.submitted }}</span>
+          </div>
+
+          <a class="action-btn" routerLink="/instructor/homework">تصحيح</a>
+        </div>
+      }
+    </div>
+  </section>
+</div>
