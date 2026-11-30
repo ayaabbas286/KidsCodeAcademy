@@ -30,6 +30,7 @@ export interface Program {
   price: number;
   projects: Project[];
   classStyle: string;
+  level: string;
   learningJourney: LearningStep[];
   requirements: ProgramRequirements;
 }

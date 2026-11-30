@@ -1,8 +1,47 @@
+<!-- Top bar -->
+<header class="topbar">
+  <a class="brand" routerLink="/">
+    <span class="brand-mark"><i class="pi pi-code"></i></span>
+    <span class="brand-text">KidsCode</span>
+  </a>
+
+  <div class="search">
+    <i class="pi pi-search"></i>
+    <input type="text" placeholder="بحث في النظام..." />
+  </div>
+
+  <div class="topbar-actions">
+    <button type="button" class="bell" aria-label="الإشعارات">
+      <i class="pi pi-bell"></i>
+      <span class="bell-dot">1</span>
+    </button>
+
+    <div class="user">
+      <div class="avatar">{{ initial }}</div>
+      <span>مرحباً، {{ userName }}</span>
+    </div>
+  </div>
+</header>
+
 <div class="dashboard-wrapper">
+  <!-- Sidebar -->
   <aside class="sidebar">
-    <!-- هنحطها لما نيجي نعمل الـ Sidebar بالتفصيل -->
+    <nav class="menu">
+      @for (item of menu; track item.path) {
+        <a class="menu-item" [routerLink]="item.path" routerLinkActive="active">
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <button type="button" class="logout" (click)="logout()">
+      <i class="pi pi-sign-out"></i>
+      <span>تسجيل الخروج</span>
+    </button>
   </aside>
 
+  <!-- Page -->
   <main class="dashboard-content">
     <app-route-loader />
     <router-outlet />

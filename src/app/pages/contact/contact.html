@@ -1,1 +1,258 @@
-<p>contact works!</p>
+<div class="contact-page">
+  <!-- Decorative Background -->
+  <div class="deco-circle circle-1"></div>
+  <div class="deco-circle circle-2"></div>
+  <div class="deco-circle circle-3"></div>
+  <div class="deco-circle circle-4"></div>
+  <div class="deco-circle circle-4"></div>
+  <!-- ===== Hero ===== -->
+  <section class="contact-hero">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <h1>تواصل معنا</h1>
+
+        <p>
+          نحن هنا دائمًا للإجابة على استفساراتك ومساعدتك
+          <br />
+          في اختيار البرنامج الأنسب لطفلك
+        </p>
+      </div>
+
+      <div class="hero-illustration">
+        <img
+          src="assets/images/contact-us/Girl Learning with Laptop and Icons.png"
+          alt="تواصل معنا"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact Cards ===== -->
+  <section class="cards-section container">
+    <div class="cards-grid">
+      @for (card of contactCards; track card.title) {
+        <div class="contact-card" [class]="card.theme">
+          <div class="card-icon">
+            <i [class]="card.icon"></i>
+          </div>
+
+          <h3>{{ card.title }}</h3>
+
+          <p [attr.dir]="card.ltr ? 'ltr' : null">{{ card.value }}</p>
+
+          <a
+            class="card-btn"
+            [href]="card.href"
+            [attr.target]="card.external ? '_blank' : null"
+            [attr.rel]="card.external ? 'noopener' : null"
+          >
+            <i [class]="card.buttonIcon"></i>
+            <span>{{ card.buttonLabel }}</span>
+          </a>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ===== Message Form ===== -->
+  <section class="message-section container">
+    <div class="message-image">
+      <img src="assets/images/contact-us/contactus-form.png" alt="أرسل لنا رسالة" />
+    </div>
+
+    <div class="message-card">
+      @if (!isSuccess) {
+        <div class="message-header">
+          <h2>أرسل لنا رسالة</h2>
+          <p>املأ النموذج وستقوم بالرد عليك في أقرب وقت</p>
+        </div>
+
+        <form [formGroup]="contactForm" (ngSubmit)="submitMessage()">
+          <div class="form-grid">
+            <!-- Name -->
+            <div class="form-group">
+              <div class="input-wrapper">
+                <i class="pi pi-user input-icon"></i>
+
+                <input id="name" type="text" formControlName="name" placeholder="الاسم الكامل *" />
+              </div>
+
+              @if (f['name'].touched && f['name'].invalid) {
+                <small class="error-message">
+                  @if (f['name'].errors?.['required']) {
+                    الاسم مطلوب
+                  }
+
+                  @if (f['name'].errors?.['minlength']) {
+                    الاسم يجب أن يكون 3 أحرف على الأقل
+                  }
+                </small>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <div class="input-wrapper">
+                <i class="pi pi-envelope input-icon"></i>
+
+                <input
+                  id="email"
+                  type="email"
+                  formControlName="email"
+                  placeholder="البريد الإلكتروني *"
+                />
+              </div>
+
+              @if (f['email'].touched && f['email'].invalid) {
+                <small class="error-message">
+                  @if (f['email'].errors?.['required']) {
+                    البريد الإلكتروني مطلوب
+                  }
+
+                  @if (f['email'].errors?.['email']) {
+                    البريد الإلكتروني غير صحيح
+                  }
+                </small>
+              }
+            </div>
+
+            <!-- Inquiry Type -->
+            <div class="form-group full-width">
+              <div class="input-wrapper">
+                <i class="pi pi-th-large input-icon"></i>
+
+                <select id="type" formControlName="type">
+                  <option value="" disabled>نوع الاستفسار</option>
+
+                  @for (type of inquiryTypes; track type.value) {
+                    <option [value]="type.value">{{ type.label }}</option>
+                  }
+                </select>
+
+                <i class="pi pi-chevron-down select-arrow"></i>
+              </div>
+
+              @if (f['type'].touched && f['type'].invalid) {
+                <small class="error-message">يرجى اختيار نوع الاستفسار</small>
+              }
+            </div>
+
+            <!-- Message -->
+            <div class="form-group full-width">
+              <div class="input-wrapper textarea-wrapper">
+                <i class="pi pi-comment input-icon"></i>
+
+                <textarea
+                  id="message"
+                  formControlName="message"
+                  rows="4"
+                  placeholder="رسالتك *"
+                ></textarea>
+              </div>
+
+              @if (f['message'].touched && f['message'].invalid) {
+                <small class="error-message">
+                  @if (f['message'].errors?.['required']) {
+                    الرسالة مطلوبة
+                  }
+
+                  @if (f['message'].errors?.['minlength']) {
+                    الرسالة يجب أن تكون 10 أحرف على الأقل
+                  }
+                </small>
+              }
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <span>إرسال الرسالة</span>
+
+            <i class="pi pi-send"></i>
+          </button>
+        </form>
+      } @else {
+        <div class="success-state">
+          <div class="success-icon">
+            <i class="pi pi-check"></i>
+          </div>
+
+          <h2>تم إرسال رسالتك بنجاح!</h2>
+
+          <p>شكرًا لتواصلك معنا، سيقوم فريقنا بالرد عليك في أقرب وقت.</p>
+
+          <button type="button" class="submit-btn" (click)="isSuccess = false">
+            <span>إرسال رسالة أخرى</span>
+
+            <i class="pi pi-send"></i>
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq-section container">
+    <div class="faq-title">
+      <span class="line"></span>
+      <h2>الأسئلة الشائعة</h2>
+      <span class="line"></span>
+    </div>
+
+    <p class="faq-sub">قد تجد إجابتك هنا على الأسئلة الأكثر شيوعًا</p>
+
+    <div class="faq-layout">
+      <div class="faq-image">
+        <img src="assets/images/contact-us/questionmark.png" alt="الأسئلة الشائعة" />
+      </div>
+
+      <div class="faq-list">
+        @for (faq of faqs; track faq.question; let i = $index) {
+          <div class="faq-item" [class.open]="openFaqIndex === i">
+            <button
+              type="button"
+              class="faq-question"
+              [attr.aria-expanded]="openFaqIndex === i"
+              (click)="toggleFaq(i)"
+            >
+              <span>{{ faq.question }}</span>
+
+              <i
+                class="pi"
+                [class.pi-plus]="openFaqIndex !== i"
+                [class.pi-minus]="openFaqIndex === i"
+              ></i>
+            </button>
+
+            @if (openFaqIndex === i) {
+              <div class="faq-answer">{{ faq.answer }}</div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section container">
+    <div class="cta-banner">
+      <div class="cta-image">
+        <img
+          src="assets/images/contact-us/Cheerful Girl Hugging a Chat Bubble.png"
+          alt="لا تتردد في التواصل معنا"
+        />
+      </div>
+
+      <div class="cta-text">
+        <h2>لا تتردد في التواصل معنا</h2>
+
+        <p>فريقنا جاهز لمساعدتك دائمًا</p>
+      </div>
+
+      <a routerLink="/programs" class="cta-btn">
+        <span>ابدأ الآن</span>
+
+        <i class="pi pi-send"></i>
+      </a>
+    </div>
+  </section>
+</div>

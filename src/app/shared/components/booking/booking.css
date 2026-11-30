@@ -12,10 +12,9 @@
   --booking-border: #e6ddff;
 }
 
-
 /* ==============================
-   Main Page
-================================ */
+    Main Page
+  ================================ */
 
 .booking-page {
   position: relative;
@@ -23,16 +22,14 @@
   background: #ffffff;
   color: var(--booking-text);
 }
-
 .container {
   width: min(1140px, calc(100% - 40px));
   margin: auto;
 }
 
-
 /* ==============================
-   Decorative Circles
-================================ */
+    Decorative Circles
+  ================================ */
 
 .booking-circle {
   position: absolute;
@@ -81,10 +78,9 @@
   right: 7%;
 }
 
-
 /* ==============================
-   Hero
-================================ */
+    Hero
+  ================================ */
 
 .booking-hero {
   position: relative;
@@ -174,10 +170,9 @@
   object-fit: contain;
 }
 
-
 /* ==============================
-   Section Heading
-================================ */
+    Section Heading
+  ================================ */
 
 .booking-section {
   position: relative;
@@ -222,29 +217,44 @@
   margin: 0;
 }
 
-
 /* ==============================
-   Booking Layout
-================================ */
+    Booking Layout (vertical, centered)
+  ================================ */
 
 .booking-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 25px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-
 /* ==============================
-   Booking Form Card
-================================ */
-
+    Booking Form Card
+  ================================ */
 .booking-form-card {
+  width: 100%;
+  max-width: 1140px;
+  box-sizing: border-box;
+
   background: #ffffff;
   border: 1px solid var(--booking-border);
   border-radius: 22px;
-  padding: 35px;
+  padding: 40px;
+
   box-shadow: 0 5px 20px rgba(58, 35, 143, 0.08);
+}
+
+/* Horizontal layout: parent section | divider | child section */
+.booking-form-card form {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  column-gap: 40px;
+  align-items: start;
+}
+
+/* Button and privacy note span the full width below the two sections */
+.booking-form-card form .submit-booking-btn,
+.booking-form-card form .form-note {
+  grid-column: 1 / -1;
 }
 
 .form-section {
@@ -289,15 +299,14 @@
   margin: 0;
 }
 
-
 /* ==============================
-   Form Grid
-================================ */
+    Form Grid (single column)
+  ================================ */
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 18px;
+  grid-template-columns: 1fr;
+  gap: 22px;
 }
 
 .form-group {
@@ -306,7 +315,7 @@
 }
 
 .full-width {
-  grid-column: 1 / -1;
+  grid-column: auto;
 }
 
 .form-group label {
@@ -320,10 +329,9 @@
   color: #e05d75;
 }
 
-
 /* ==============================
-   Inputs
-================================ */
+    Inputs
+  ================================ */
 
 .input-wrapper {
   position: relative;
@@ -390,21 +398,20 @@
   margin-top: 7px;
 }
 
-
 /* ==============================
-   Divider
-================================ */
+    Divider
+  ================================ */
 
 .form-divider {
-  height: 1px;
+  width: 1px;
+  align-self: stretch;
   background: #eeeaf7;
-  margin: 35px 0;
+  margin: 0;
 }
 
-
 /* ==============================
-   Submit Button
-================================ */
+    Submit Button
+  ================================ */
 
 .submit-booking-btn {
   width: 100%;
@@ -454,19 +461,50 @@
   color: #40b5a3;
 }
 
-
 /* ==============================
-   Program Summary
-================================ */
+    Program Summary
+  ================================ */
 
 .booking-summary {
-  position: sticky;
-  top: 100px;
+  position: relative;
+  top: 0;
+  width: 100%;
+  max-width: 1140px;
   background: linear-gradient(145deg, #f9f7ff, #eee7ff);
   border: 1px solid #e2d8ff;
   border-radius: 22px;
-  padding: 25px;
+  padding: 30px;
   box-shadow: 0 5px 18px rgba(58, 35, 143, 0.08);
+  box-sizing: border-box;
+
+  /* Horizontal layout: header + body on top, price | note underneath */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 30px;
+  align-items: center;
+}
+
+.summary-header,
+.summary-body {
+  grid-column: 1 / -1;
+}
+
+.summary-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 30px;
+}
+
+.item-type-badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  background: #e6ddff;
+  color: var(--booking-primary);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .summary-header {
@@ -476,7 +514,6 @@
   font-weight: 700;
   font-size: 15px;
   color: var(--booking-primary);
-  margin-bottom: 22px;
 }
 
 .summary-icon {
@@ -491,31 +528,31 @@
 }
 
 .summary-program {
+  flex: 1;
   text-align: center;
-  padding-bottom: 22px;
-  border-bottom: 1px solid #ddd5f5;
 }
 
 .program-image {
-  width: 110px;
-  height: 110px;
-  background: #ffffff;
+  width: 200px;
+  height: 200px;
+  position: relative;
   border-radius: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 15px;
-  box-shadow: 0 4px 12px rgba(56, 36, 165, 0.07);
+  /* box-shadow: 0 4px 12px rgba(56, 36, 165, 0.07); */
 }
 
 .program-image img {
-  width: 80px;
-  height: 80px;
+  position: absolute;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
 .summary-program h3 {
-  font-size: 19px;
+  font-size: 26px;
   font-weight: 800;
   color: var(--booking-primary);
   margin-bottom: 10px;
@@ -523,21 +560,24 @@
 
 .summary-program p {
   font-size: 12px;
-  color: var(--booking-muted);
+  color: #000000;
   line-height: 1.8;
   margin: 0;
 }
 
-
 /* ==============================
-   Summary Details
-================================ */
+    Summary Details
+  ================================ */
 
 .summary-details {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 25px 0;
+  flex: 1;
+  padding: 0;
+  padding-inline-start: 30px;
+  border-inline-start: 1px solid #ddd5f5;
+  justify-content: center;
 }
 
 .summary-detail {
@@ -574,14 +614,15 @@
   color: var(--booking-text);
 }
 
-
 /* ==============================
-   Price
-================================ */
+    Price
+  ================================ */
 
 .summary-price {
+  text-align: center;
   border-top: 1px solid #ddd5f5;
   padding-top: 22px;
+  align-self: stretch;
 }
 
 .summary-price > span {
@@ -601,10 +642,9 @@
   font-weight: 600;
 }
 
-
 /* ==============================
-   Summary Note
-================================ */
+    Summary Note
+  ================================ */
 
 .summary-note {
   display: flex;
@@ -612,7 +652,7 @@
   background: #ffffff;
   border-radius: 12px;
   padding: 13px;
-  margin-top: 20px;
+  margin-top: 0;
 }
 
 .summary-note i {
@@ -624,14 +664,14 @@
 .summary-note p {
   font-size: 11px;
   line-height: 1.8;
-  color: var(--booking-muted);
+  color: var(---primary-dark);
+  font-weight: 500;
   margin: 0;
 }
 
-
 /* ==============================
-   Back Link
-================================ */
+    Back Link
+  ================================ */
 
 .back-to-path {
   display: flex;
@@ -650,10 +690,9 @@
   color: #7760dd;
 }
 
-
 /* ==============================
-   Empty Summary
-================================ */
+    Empty Summary
+  ================================ */
 
 .empty-summary {
   text-align: center;
@@ -668,10 +707,9 @@
   margin-bottom: 15px;
 }
 
-
 /* ==============================
-   Success State
-================================ */
+    Success State
+  ================================ */
 
 .success-state {
   text-align: center;
@@ -706,10 +744,9 @@
   margin: 0 auto;
 }
 
-
 /* ==============================
-   Booking Steps
-================================ */
+    Booking Steps
+  ================================ */
 
 .booking-steps-section {
   position: relative;
@@ -783,10 +820,9 @@
   margin: 0;
 }
 
-
 /* ==============================
-   CTA
-================================ */
+    CTA
+  ================================ */
 
 .booking-cta {
   position: relative;
@@ -832,17 +868,11 @@
   line-height: 1.8;
 }
 
-
 /* ==============================
-   Responsive - Tablet
-================================ */
+    Responsive - Tablet
+  ================================ */
 
 @media (max-width: 991px) {
-
-  .booking-layout {
-    grid-template-columns: 1fr;
-  }
-
   .booking-summary {
     position: relative;
     top: 0;
@@ -860,16 +890,13 @@
     grid-template-columns: repeat(2, 1fr);
     row-gap: 25px;
   }
-
 }
 
-
 /* ==============================
-   Responsive - Mobile
-================================ */
+    Responsive - Mobile
+  ================================ */
 
 @media (max-width: 767px) {
-
   .container {
     width: calc(100% - 30px);
   }
@@ -921,24 +948,38 @@
   }
 
   .form-grid {
-    grid-template-columns: 1fr;
     gap: 20px;
-  }
-
-  .full-width {
-    grid-column: auto;
   }
 
   .form-section-title h3 {
     font-size: 16px;
   }
 
+  .booking-form-card form {
+    grid-template-columns: 1fr;
+  }
+
   .form-divider {
+    width: 100%;
+    height: 1px;
     margin: 28px 0;
   }
 
   .booking-summary {
     padding: 22px;
+    grid-template-columns: 1fr;
+  }
+
+  .summary-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .summary-details {
+    padding: 20px 0 0;
+    padding-inline-start: 0;
+    border-inline-start: none;
+    border-top: 1px solid #ddd5f5;
   }
 
   .booking-steps-section {
@@ -984,16 +1025,13 @@
     height: 45px;
     border-radius: 13px;
   }
-
 }
 
-
 /* ==============================
-   Responsive - Small Mobile
-================================ */
+    Responsive - Small Mobile
+  ================================ */
 
 @media (max-width: 400px) {
-
   .booking-steps {
     grid-template-columns: 1fr;
   }
@@ -1010,5 +1048,4 @@
   .booking-form-card {
     padding: 18px 13px;
   }
-
 }

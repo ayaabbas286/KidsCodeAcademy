@@ -56,6 +56,7 @@ export class BookingPage {
         ageRange: program.ageRange,
         price: program.price,
         type: 'program',
+        level: program.level,
       };
 
       return;

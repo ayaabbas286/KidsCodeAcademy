@@ -1,1 +1,127 @@
-<p>about works!</p>
+<div class="about-page">
+  <!-- Decorative Background -->
+  <div class="deco-circle circle-1"></div>
+  <div class="deco-circle circle-2"></div>
+  <div class="deco-circle circle-3"></div>
+  <div class="deco-circle circle-4"></div>
+
+  <!-- ===== Hero ===== -->
+  <section class="about-hero">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <h1>من نحن</h1>
+
+        <p>أكاديمية كيدز كود، حيث يبدأ مستقبل طفلك في عالم البرمجة</p>
+      </div>
+
+      <div class="hero-illustration">
+        <img src="assets/images/about-us/hero-about.png" alt="أكاديمية كيدز كود" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Who We Are ===== -->
+  <section class="who-section container">
+    <div class="who-content">
+      <span class="pill-title">
+        <i class="pi pi-star-fill"></i>
+        من نحن؟
+      </span>
+
+      <p>
+        في <strong>KidsCode Academy</strong>، نؤمن أن كل طفل لديه القدرة على الإبداع والابتكار، وأن
+        البرمجة هي مفتاح المستقبل. نحن أكاديمية متخصصة في تعليم الأطفال مهارات البرمجة والتكنولوجيا
+        بطريقة ممتعة وتفاعلية، تناسب أعمارهم واهتماماتهم.
+      </p>
+    </div>
+
+    <div class="who-image">
+      <img src="assets/images/about-us/who.png" alt="من نحن" />
+    </div>
+  </section>
+
+  <!-- ===== Vision / Mission / Values ===== -->
+  <section class="info-section container">
+    <div class="info-grid">
+      @for (card of infoCards; track card.title) {
+        <div class="info-card" [class]="card.theme">
+          <div class="info-icon">
+            <i [class]="card.icon"></i>
+          </div>
+
+          <h3>{{ card.title }}</h3>
+
+          <p>{{ card.text }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ===== Why Choose Us ===== -->
+  <section class="why-section container">
+    <div class="why-content">
+      <h2 class="why-title">
+        <i class="pi pi-star-fill"></i>
+        لماذا تختار أكاديمية كيدز كود؟
+      </h2>
+
+      <ul class="why-list">
+        @for (reason of reasons; track reason) {
+          <li>
+            <span class="check">
+              <i class="pi pi-check"></i>
+            </span>
+
+            {{ reason }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="why-image">
+      <div class="speech-bubble">
+        معًا نصنع
+        <br />
+        مستقبلًا أذكى!
+      </div>
+
+      <img src="assets/images/about-us/booking.png" alt="لماذا كيدز كود" />
+    </div>
+  </section>
+
+  <!-- ===== Stats ===== -->
+  <section class="stats-section container">
+    <div class="stats-bar">
+      @for (stat of stats; track stat.label) {
+        <div class="stat-item">
+          <i [class]="stat.icon"></i>
+
+          <strong>{{ stat.value }}</strong>
+
+          <span>{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section container">
+    <div class="cta-banner">
+      <div class="cta-image">
+        <img src="assets/images/programs/beginner.png" alt="ابدأ رحلتك" />
+      </div>
+
+      <div class="cta-text">
+        <h2>انضم إلى مجتمعنا التعليمي المميز</h2>
+
+        <p>واكتشف عالم البرمجة بطريقة ممتعة وبسيطة</p>
+      </div>
+
+      <a routerLink="/programs" class="cta-btn">
+        <span>ابدأ رحلتك الآن</span>
+
+        <i class="pi pi-arrow-left"></i>
+      </a>
+    </div>
+  </section>
+</div>

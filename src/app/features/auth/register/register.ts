@@ -1,4 +1,4 @@
-import { Component, inject, signal  } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -6,10 +6,12 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../core/services/auth';
+import { Role } from '../../../models/user';
 
-type Role = 'student' | 'parent' | 'instructor' | 'admin';
 type FieldName = 'fullName' | 'email' | 'password' | 'confirmPassword';
+
 function passwordsMatch(group: AbstractControl): ValidationErrors | null {
   const password = group.get('password')?.value;
   const confirm = group.get('confirmPassword')?.value;
@@ -23,13 +25,16 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
   styleUrl: './register.css',
 })
 export class Register {
+  private auth = inject(AuthService);
+  private router = inject(Router);
+  emailTaken = signal(false);
+
   private fb = inject(FormBuilder);
 
   roles: { value: Role; label: string; icon: string }[] = [
     { value: 'student', label: 'طالب', icon: 'pi-graduation-cap' },
     { value: 'parent', label: 'ولي أمر', icon: 'pi-users' },
-    { value: 'instructor', label: 'مدرب', icon: 'pi-user' },
-    { value: 'admin', label: 'مشرف', icon: 'pi-shield' },
+ 
   ];
   showPassword = signal(false);
   showConfirm = signal(false);
@@ -37,7 +42,7 @@ export class Register {
   form = this.fb.nonNullable.group(
     {
       role: ['student' as Role, Validators.required],
-      fullName: ['', Validators.minLength(3)],
+      fullName: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(8)]],
       confirmPassword: ['', Validators.required],
@@ -60,6 +65,13 @@ export class Register {
       this.form.markAllAsTouched();
       return;
     }
-    console.log(this.form.getRawValue());
+    const { role, fullName, email, password } = this.form.getRawValue();
+    const ok = this.auth.register({ role, fullName, email, password });
+
+    if (ok) {
+      this.router.navigate(['/login']);
+    } else {
+      this.emailTaken.set(true);
+    }
   }
 }

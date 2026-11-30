@@ -9,38 +9,94 @@
   <!-- Hero Section -->
   <section class="booking-hero">
     <div class="container hero-container">
-      <div class="hero-illustration">
-        <img src="assets/images/imagePaths/code.png" alt="Booking illustration" />
-      </div>
+      <!-- Booking Summary -->
+      <div class="booking-summary">
+        <!-- Summary Header -->
+        <div class="summary-header">
+          <span>ملخص الحجز</span>
 
-      <div class="hero-content">
-        <span class="hero-label">
-          <i class="pi pi-calendar"></i>
-          حجز المحتوى التعليمي
-        </span>
+          <div class="summary-icon">
+            <i class="pi pi-book"></i>
+          </div>
+        </div>
 
-        <h1>
-          ابدأ رحلة طفلك
-          <span>في عالم التكنولوجيا!</span>
-        </h1>
+        <!-- Item Information + Details (horizontal) -->
+        <div class="summary-body">
+          <div class="summary-program">
+            <div class="program-image">
+              <img [src]="item.image" [alt]="item.title" />
+            </div>
 
-        <p>خطوة واحدة تفصل طفلك عن تجربة تعليمية ممتعة مليئة بالإبداع واكتشاف مهارات جديدة.</p>
+            <h3>{{ item.title }}</h3>
 
-        <div class="hero-features">
-          <div class="hero-feature">
-            <i class="pi pi-check-circle"></i>
-            تعلم عملي
+            <p>{{ item.subtitle }}</p>
+
+            <!-- Item Type -->
+            <span class="item-type-badge">
+              @if (item.type === 'path') {
+                مسار تعليمي
+              } @else {
+                برنامج تعليمي
+              }
+            </span>
           </div>
 
-          <div class="hero-feature">
-            <i class="pi pi-check-circle"></i>
-            مشاريع حقيقية
-          </div>
+          <!-- Item Details -->
+          <div class="summary-details">
+            <!-- Duration -->
+            <div class="summary-detail">
+              <div class="detail-icon">
+                <i class="pi pi-calendar"></i>
+              </div>
 
-          <div class="hero-feature">
-            <i class="pi pi-check-circle"></i>
-            مدربون متخصصون
+              <div>
+                <span>المدة</span>
+                <strong>{{ item.duration }}</strong>
+              </div>
+            </div>
+
+            <!-- Age Range -->
+            <div class="summary-detail">
+              <div class="detail-icon">
+                <i class="pi pi-users"></i>
+              </div>
+
+              <div>
+                <span>الفئة العمرية</span>
+                <strong>{{ item.ageRange }}</strong>
+              </div>
+            </div>
+
+            <!-- Level -->
+            <div class="summary-detail">
+              <div class="detail-icon">
+                <i class="pi pi-chart-bar"></i>
+              </div>
+
+              <div>
+                <span>المستوى</span>
+                <strong>{{ item.level }}</strong>
+              </div>
+            </div>
           </div>
+        </div>
+
+        <!-- Price -->
+        <div class="summary-price">
+          <span>سعر المحتوى</span>
+
+          <div class="price-value">
+            {{ item.price | number }}
+
+            <small>جنيه</small>
+          </div>
+        </div>
+
+        <!-- Summary Note -->
+        <div class="summary-note">
+          <i class="pi pi-info-circle"></i>
+
+          <p>سيتم التواصل معك لتأكيد الحجز وتوضيح تفاصيل الدفع.</p>
         </div>
       </div>
     </div>
@@ -306,104 +362,9 @@
             <p>
               شكرًا لثقتك في KidsCode Academy. سيقوم فريقنا بالتواصل معك قريبًا لتأكيد تفاصيل الحجز.
             </p>
-
-            <button class="submit-booking-btn" type="button" (click)="isSuccess = false">
-              <span>حجز محتوى آخر</span>
-
-              <i class="pi pi-arrow-left"></i>
-            </button>
           </div>
         }
       </div>
-
-      <!-- Booking Summary -->
-      <aside class="booking-summary">
-        <!-- Summary Header -->
-        <div class="summary-header">
-          <span>ملخص الحجز</span>
-
-          <div class="summary-icon">
-            <i class="pi pi-book"></i>
-          </div>
-        </div>
-
-        <!-- Item Information -->
-        <div class="summary-program">
-          <div class="program-image">
-            <img [src]="item.image" [alt]="item.title" />
-          </div>
-
-          <h3>{{ item.title }}</h3>
-
-          <p>{{ item.subtitle }}</p>
-
-          <!-- Item Type -->
-          <span class="item-type-badge">
-            @if (item.type === 'path') {
-              مسار تعليمي
-            } @else {
-              برنامج تعليمي
-            }
-          </span>
-        </div>
-
-        <!-- Item Details -->
-        <div class="summary-details">
-          <!-- Duration -->
-          <div class="summary-detail">
-            <div class="detail-icon">
-              <i class="pi pi-calendar"></i>
-            </div>
-
-            <div>
-              <span>المدة</span>
-              <strong>{{ item.duration }}</strong>
-            </div>
-          </div>
-
-          <!-- Age Range -->
-          <div class="summary-detail">
-            <div class="detail-icon">
-              <i class="pi pi-users"></i>
-            </div>
-
-            <div>
-              <span>الفئة العمرية</span>
-              <strong>{{ item.ageRange }}</strong>
-            </div>
-          </div>
-
-          <!-- Level -->
-          <div class="summary-detail">
-            <div class="detail-icon">
-              <i class="pi pi-chart-bar"></i>
-            </div>
-
-            <div>
-              <span>المستوى</span>
-              <strong>{{ item.level }}</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- Price -->
-        <div class="summary-price">
-          <span>سعر المحتوى</span>
-
-          <div class="price-value">
-            {{ item.price | number }}
-
-            <small>جنيه</small>
-          </div>
-        </div>
-
-        <!-- Summary Note -->
-        <div class="summary-note">
-          <i class="pi pi-info-circle"></i>
-
-          <p>سيتم التواصل معك لتأكيد الحجز وتوضيح تفاصيل الدفع.</p>
-        </div>
-      </aside>
     </div>
   </section>
 

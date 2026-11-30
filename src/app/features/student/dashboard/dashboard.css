@@ -1,0 +1,61 @@
+.program-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 30px;
+  margin-bottom: 20px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #8a74e8, #6754c9 55%, #7d68e0);
+  color: #ffffff;
+}
+
+.program-card small {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.program-card h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.program-card .progress-bar { background: rgba(255, 255, 255, 0.25); }
+.program-card .progress-bar span { background: #ffffff; }
+.program-card .progress em { color: #ffffff; }
+
+.next-lesson {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 14px;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 8px;
+  border-radius: 16px;
+  background: #fff8e6;
+  border: 1px solid #ffe9b3;
+  text-align: center;
+}
+
+.badge i {
+  font-size: 26px;
+  color: #f0a30a;
+}
+
+.badge span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #30216f;
+}
