@@ -1,1 +1,241 @@
-<p>profile works!</p>
+<div class="container-fluid" dir="rtl">
+  <div class="row welcome">
+    <div class="col-9">
+      <div class="welcome-text">
+        <div class="icon">
+          <i class="bi bi-person"></i>
+        </div>
+        <div class="text">
+          <h1>الملف الشخصي</h1>
+          <p>إدارة بياناتك الشخصية بسهولة</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-3">
+      <div class="icons">
+        <i class="bi bi-rocket"></i>
+        <i class="bi bi-star"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-7">
+      <div class="profile-content">
+        <h2>
+          <i class="bi bi-person-fill"></i>
+          البيانات الشخصية
+        </h2>
+
+        <form [formGroup]="Form">
+          <div class="row g-3">
+            <!-- الاسم الكامل -->
+            <div class="col-md-6">
+              <div class="profile-field">
+                <div class="field-icon">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div class="field-content">
+                  <label>الاسم الكامل <span>*</span></label>
+                  <input type="text" formControlName="name" placeholder="أدخل الاسم الكامل" />
+                </div>
+              </div>
+            </div>
+
+            <!-- البريد الإلكتروني -->
+            <div class="col-md-6">
+              <div class="profile-field">
+                <div class="field-icon">
+                  <i class="bi bi-envelope-fill"></i>
+                </div>
+
+                <div class="field-content">
+                  <label>البريد الإلكتروني <span>*</span></label>
+                  <input type="email" formControlName="email" placeholder="example@email.com" />
+                </div>
+              </div>
+            </div>
+
+            <!-- رقم الهاتف -->
+            <div class="col-md-6">
+              <div class="profile-field">
+                <div class="field-icon">
+                  <i class="bi bi-telephone-fill"></i>
+                </div>
+
+                <div class="field-content">
+                  <label>رقم الهاتف <span>*</span></label>
+                  <input type="tel" formControlName="phone" placeholder="01XXXXXXXXX" />
+                </div>
+              </div>
+            </div>
+
+            <!-- تاريخ الميلاد -->
+            <div class="col-md-6">
+              <div class="profile-field">
+                <div class="field-icon">
+                  <i class="bi bi-calendar-event-fill"></i>
+                </div>
+
+                <div class="field-content">
+                  <label>تاريخ الميلاد <span>*</span></label>
+                  <input type="date" formControlName="Barthdate" />
+                </div>
+              </div>
+            </div>
+
+            <!-- الجنس -->
+            <div class="col-md-6">
+              <div class="profile-field">
+                <div class="field-icon">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div class="field-content">
+                  <label>الجنس <span>*</span></label>
+                  <select formControlName="Gender">
+                    <option value="" disabled>اختر الجنس</option>
+                    <option value="male">ذكر</option>
+                    <option value="female">أنثى</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- المدينة -->
+            <div class="col-md-6">
+              <div class="profile-field">
+                <div class="field-icon">
+                  <i class="bi bi-geo-alt-fill"></i>
+                </div>
+
+                <div class="field-content">
+                  <label>المدينة</label>
+                  <select formControlName="City">
+                    <option value="" disabled>اختر المحافظة</option>
+                    <option value="القاهرة">القاهرة</option>
+                    <option value="الجيزة">الجيزة</option>
+                    <option value="الإسكندرية">الإسكندرية</option>
+                    <option value="الدقهلية">الدقهلية</option>
+                    <option value="البحر الأحمر">البحر الأحمر</option>
+                    <option value="البحيرة">البحيرة</option>
+                    <option value="الفيوم">الفيوم</option>
+                    <option value="الغربية">الغربية</option>
+                    <option value="الإسماعيلية">الإسماعيلية</option>
+                    <option value="المنوفية">المنوفية</option>
+                    <option value="المنيا">المنيا</option>
+                    <option value="القليوبية">القليوبية</option>
+                    <option value="الوادي الجديد">الوادي الجديد</option>
+                    <option value="السويس">السويس</option>
+                    <option value="أسوان">أسوان</option>
+                    <option value="أسيوط">أسيوط</option>
+                    <option value="بني سويف">بني سويف</option>
+                    <option value="بورسعيد">بورسعيد</option>
+                    <option value="دمياط">دمياط</option>
+                    <option value="الشرقية">الشرقية</option>
+                    <option value="جنوب سيناء">جنوب سيناء</option>
+                    <option value="كفر الشيخ">كفر الشيخ</option>
+                    <option value="مطروح">مطروح</option>
+                    <option value="الأقصر">الأقصر</option>
+                    <option value="قنا">قنا</option>
+                    <option value="شمال سيناء">شمال سيناء</option>
+                    <option value="سوهاج">سوهاج</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- نبذة عني -->
+            <div class="col-12">
+              <div class="profile-textarea">
+                <label>
+                  نبذة عني
+                  <i class="bi bi-pencil-fill"></i>
+                </label>
+
+                <textarea
+                  formControlName="Aboutme"
+                  rows="3"
+                  placeholder="اكتب نبذة قصيرة عن نفسك ..."
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- زر الحفظ -->
+            <div class="col-12">
+              <div class="profile-actions">
+                <button type="button" class="save-btn">
+                  حفظ التغييرات
+                  <i class="bi bi-check2"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="col-3">
+      <!-- صورة شخصية -->
+      <div class="avatar-card">
+        <div class="avatar-header">
+          <i class="bi bi-image"></i>
+          <span>الصورة الشخصية</span>
+        </div>
+
+        <div class="avatar-wrapper">
+          <div class="avatar-preview">
+            <img
+              [src]="previewUrl || 'assets/default-avatar.png'"
+              alt="profile"
+              class="avatar-img"
+            />
+            <label for="avatarInput" class="avatar-camera">
+              <i class="bi bi-camera-fill"></i>
+            </label>
+            <input
+              id="avatarInput"
+              type="file"
+              accept="image/png, image/jpeg"
+              (change)="onFileChange($event)"
+              hidden
+            />
+          </div>
+        </div>
+
+        <label for="avatarInput" class="upload-btn">
+          <i class="bi bi-cloud-upload"></i>
+          رفع صورة جديدة
+        </label>
+
+        <p class="upload-hint">أو اسحب الصورة هنا</p>
+        <p class="upload-hint small">(JPG, PNG الحد الأقصى 2MB)</p>
+      </div>
+
+      <!-- معلومات سريعة -->
+      <div class="quick-info-card">
+        <div class="quick-info-header">
+          <i class="bi bi-lightning-fill"></i>
+          <span>معلومات سريعة</span>
+        </div>
+
+        <div class="quick-info-row">
+          <span class="qi-label">
+            <i class="bi bi-hash"></i>
+            رقم الطالب
+          </span>
+          <span class="qi-value">STU-2025-1187</span>
+        </div>
+
+        <div class="quick-info-row">
+          <span class="qi-label">
+            <i class="bi bi-bar-chart-fill"></i>
+            المستوى الحالي
+          </span>
+          <span class="qi-value level">المستوى المبتدئ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
