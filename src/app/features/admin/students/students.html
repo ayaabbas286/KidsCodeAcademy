@@ -1,1 +1,83 @@
-<p>students works!</p>
+<!-- Page header -->
+<div class="page-head">
+  <div>
+    <h1>الطلاب</h1>
+    <p>جميع الطلاب المسجلين في الأكاديمية</p>
+  </div>
+
+  <span class="count-pill">
+    <i class="pi pi-users"></i>
+    {{ students().length }} طالب
+  </span>
+</div>
+
+<section class="card">
+  <!-- Search -->
+  <div class="toolbar">
+    <div class="search-box">
+      <i class="pi pi-search"></i>
+      <input
+        type="text"
+        placeholder="ابحث بالاسم أو البريد الإلكتروني..."
+        [value]="search()"
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    @if (search()) {
+      <span class="result-count">{{ filtered().length }} نتيجة</span>
+    }
+  </div>
+
+  @if (filtered().length) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الطالب</th>
+            <th>البريد الإلكتروني</th>
+            <th class="actions-col"></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (s of filtered(); track s.email) {
+            <tr>
+              <td>
+                <div class="person">
+                  <span class="avatar">{{ s.fullName.charAt(0) }}</span>
+                  <strong>{{ s.fullName }}</strong>
+                </div>
+              </td>
+
+              <td dir="ltr" class="email-cell">{{ s.email }}</td>
+
+              <td class="actions-col">
+                <button
+                  type="button"
+                  class="delete-btn"
+                  title="حذف الطالب"
+                  (click)="remove(s.email)"
+                >
+                  <i class="pi pi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else if (search()) {
+    <div class="empty">
+      <div class="empty-icon"><i class="pi pi-search"></i></div>
+      <strong>لا توجد نتائج</strong>
+      <p>جرّب البحث باسم أو بريد آخر</p>
+    </div>
+  } @else {
+    <div class="empty">
+      <div class="empty-icon"><i class="pi pi-users"></i></div>
+      <strong>لا يوجد طلاب بعد</strong>
+      <p>سيظهر هنا كل طالب ينشئ حسابًا من صفحة التسجيل</p>
+    </div>
+  }
+</section>

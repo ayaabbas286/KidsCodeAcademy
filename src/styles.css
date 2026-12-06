@@ -49,3 +49,7 @@ code,
 pre {
   font-family: var(--font-code);
 }
+.pi {
+  font-family: 'primeicons' !important;
+  font-style: normal;
+}

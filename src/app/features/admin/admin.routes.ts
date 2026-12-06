@@ -19,7 +19,7 @@ export const Admin_routes: Routes = [
   },
   {
     path: 'programs',
-    loadComponent: () => import('./programs/programs').then((m) => m.Programs),
+    loadComponent: () => import('./programs/adminPrograms').then((m) => m.adminPrograms),
   },
   {
     path: 'settings',

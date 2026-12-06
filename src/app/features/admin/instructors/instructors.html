@@ -1,1 +1,144 @@
-<p>instructors works!</p>
+<!-- Page header -->
+<div class="page-head">
+  <div>
+    <h1>المدرّسون</h1>
+    <p>أضف مدرّسين جدد وتابع حساباتهم</p>
+  </div>
+
+  <span class="count-pill">
+    <i class="pi pi-id-card"></i>
+    {{ instructors().length }} مدرّس
+  </span>
+</div>
+
+<div class="layout">
+  <!-- Add instructor -->
+  <section class="card form-card">
+    <div class="card-head">
+      <div class="head-icon"><i class="pi pi-user-plus"></i></div>
+
+      <div>
+        <h2>إضافة مدرّس</h2>
+        <p>أنشئ حسابًا للمدرّس وسلّمه البريد وكلمة المرور</p>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="add()" novalidate>
+      <label class="field-label" for="fullName">الاسم الكامل</label>
+      <div class="input-box" [class.invalid]="invalid('fullName')">
+        <i class="pi pi-user"></i>
+        <input id="fullName" type="text" formControlName="fullName" placeholder="اسم المدرّس" />
+      </div>
+      @if (invalid('fullName')) {
+        <small class="field-error">اكتب الاسم (3 حروف على الأقل)</small>
+      }
+
+      <label class="field-label" for="email">البريد الإلكتروني</label>
+      <div class="input-box" [class.invalid]="invalid('email')">
+        <i class="pi pi-envelope"></i>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="instructor@example.com"
+          dir="ltr"
+        />
+      </div>
+      @if (invalid('email')) {
+        <small class="field-error">البريد الإلكتروني غير صحيح</small>
+      }
+
+      <label class="field-label" for="password">كلمة المرور</label>
+      <div class="input-box" [class.invalid]="invalid('password')">
+        <i class="pi pi-lock"></i>
+        <input
+          id="password"
+          type="text"
+          formControlName="password"
+          placeholder="8 حروف على الأقل"
+          dir="ltr"
+        />
+      </div>
+      @if (invalid('password')) {
+        <small class="field-error">كلمة المرور 8 حروف على الأقل</small>
+      }
+
+      @if (emailTaken()) {
+        <div class="alert danger">
+          <i class="pi pi-exclamation-circle"></i>
+          هذا البريد الإلكتروني مسجل بالفعل
+        </div>
+      }
+
+      @if (added()) {
+        <div class="alert success">
+          <i class="pi pi-check-circle"></i>
+          تمت إضافة المدرّس بنجاح
+        </div>
+      }
+
+      <button type="submit" class="submit-btn">
+        <i class="pi pi-plus"></i>
+        إضافة المدرّس
+      </button>
+    </form>
+  </section>
+
+  <!-- Instructors list -->
+  <section class="card">
+    <div class="card-head">
+      <div class="head-icon"><i class="pi pi-id-card"></i></div>
+
+      <div>
+        <h2>قائمة المدرّسين</h2>
+        <p>جميع المدرّسين المسجلين في الأكاديمية</p>
+      </div>
+    </div>
+
+    @if (instructors().length) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المدرّس</th>
+              <th>البريد الإلكتروني</th>
+              <th class="actions-col"></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (i of instructors(); track i.email) {
+              <tr>
+                <td>
+                  <div class="person">
+                    <span class="avatar">{{ i.fullName.charAt(0) }}</span>
+                    <strong>{{ i.fullName }}</strong>
+                  </div>
+                </td>
+
+                <td dir="ltr" class="email-cell">{{ i.email }}</td>
+
+                <td class="actions-col">
+                  <button
+                    type="button"
+                    class="delete-btn"
+                    title="حذف المدرّس"
+                    (click)="remove(i.email)"
+                  >
+                    <i class="pi pi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty">
+        <div class="empty-icon"><i class="pi pi-users"></i></div>
+        <strong>لا يوجد مدرّسون بعد</strong>
+        <p>أضف أول مدرّس من النموذج</p>
+      </div>
+    }
+  </section>
+</div>

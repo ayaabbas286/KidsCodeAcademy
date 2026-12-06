@@ -1,1 +1,431 @@
-<p>programs works!</p>
+<section class="programs-page" dir="rtl">
+  <!-- Page header -->
+  <header class="page-hero">
+    <div class="page-hero__text">
+      <h1>البرامج التعليمية</h1>
+      <p>أضف البرامج وعدّلها وأدرها من مكان واحد</p>
+    </div>
+
+    <button type="button" class="btn btn--primary" (click)="openAdd()">
+      <i class="pi pi-plus"></i>
+      إضافة برنامج
+    </button>
+  </header>
+
+  <!-- Feedback message -->
+  @if (message()) {
+    <div class="alert" role="status">
+      <i class="pi pi-check-circle"></i>
+      <span>{{ message() }}</span>
+    </div>
+  }
+
+  <!-- Add / edit form -->
+  @if (showForm()) {
+    <!-- Reusable editor for a list of text values -->
+    <ng-template #stringList let-arr="arr" let-placeholder="placeholder">
+      @for (ctrl of arr.controls; track $index; let i = $index) {
+        <div class="list-row">
+          <input type="text" [formControl]="ctrl" [placeholder]="placeholder" />
+          <button type="button" class="icon-btn" (click)="removeItem(arr, i)" aria-label="حذف">
+            <i class="pi pi-trash"></i>
+          </button>
+        </div>
+      }
+      <button type="button" class="btn btn--soft btn--sm" (click)="addItem(arr)">
+        <i class="pi pi-plus"></i> إضافة
+      </button>
+    </ng-template>
+
+    <form class="panel form-panel" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="panel__head">
+        <h2>{{ editing() ? 'تعديل البرنامج' : 'برنامج جديد' }}</h2>
+        <button type="button" class="icon-btn" (click)="cancel()" aria-label="إغلاق">
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+
+      <!-- 1. Basic info -->
+      <h3 class="section-title">المعلومات الأساسية</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="title">اسم البرنامج</label>
+          <input
+            id="title"
+            type="text"
+            formControlName="title"
+            placeholder="مثال: Scratch للأطفال"
+            [class.invalid]="hasError('title')"
+          />
+          @if (hasError('title')) {
+            <small class="error">{{ getError('title') }}</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="ageLabel">الفئة العمرية</label>
+          <input
+            id="ageLabel"
+            type="text"
+            formControlName="ageLabel"
+            placeholder="مثال: 8 - 12 سنة"
+            [class.invalid]="hasError('ageLabel')"
+          />
+          @if (hasError('ageLabel')) {
+            <small class="error">{{ getError('ageLabel') }}</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="level">المستوى</label>
+          <select id="level" formControlName="level">
+            @for (lvl of levels; track lvl) {
+              <option [value]="lvl">{{ lvl }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="duration">المدة</label>
+          <input
+            id="duration"
+            type="text"
+            formControlName="duration"
+            placeholder="مثال: 3 أشهر"
+            [class.invalid]="hasError('duration')"
+          />
+          @if (hasError('duration')) {
+            <small class="error">{{ getError('duration') }}</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="price">السعر (ج.م)</label>
+          <input
+            id="price"
+            type="number"
+            min="0"
+            formControlName="price"
+            [class.invalid]="hasError('price')"
+          />
+          @if (hasError('price')) {
+            <small class="error">{{ getError('price') }}</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="projectsCount">عدد المشاريع</label>
+          <input id="projectsCount" type="number" min="0" formControlName="projectsCount" />
+        </div>
+
+        <div class="field field--full">
+          <label for="description">الوصف</label>
+          <textarea
+            id="description"
+            rows="3"
+            formControlName="description"
+            placeholder="اكتب وصفاً مختصراً للبرنامج"
+            [class.invalid]="hasError('description')"
+          ></textarea>
+          @if (hasError('description')) {
+            <small class="error">{{ getError('description') }}</small>
+          }
+        </div>
+      </div>
+
+      <!-- 2. Look -->
+      <h3 class="section-title">الشكل والألوان</h3>
+      <div class="form-grid">
+        <div class="field field--full">
+          <label>أيقونة البرنامج</label>
+          <div class="icon-grid">
+            @for (ic of iconOptions; track ic) {
+              <button
+                type="button"
+                class="icon-option"
+                [class.active]="form.controls.icon.value === ic"
+                (click)="pickIcon(ic)"
+                [attr.aria-label]="ic"
+              >
+                <i class="pi" [class]="ic"></i>
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="theme">اللون</label>
+          <select id="theme" formControlName="theme">
+            @for (t of themes; track t.value) {
+              <option [value]="t.value">{{ t.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="classStyle">شكل البطاقة</label>
+          <select id="classStyle" formControlName="classStyle">
+            @for (s of cardStyles; track s.value) {
+              <option [value]="s.value">{{ s.label }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- 3. Images -->
+      <h3 class="section-title">الصور</h3>
+      @if (imageError()) {
+        <small class="error">{{ imageError() }}</small>
+      }
+      <div class="form-grid">
+        <div class="field">
+          <label>صورة البرنامج</label>
+          <div class="upload">
+            @if (form.controls.image.value) {
+              <img class="preview" [src]="form.controls.image.value" alt="معاينة صورة البرنامج" />
+            } @else {
+              <div class="preview preview--empty"><i class="pi pi-image"></i></div>
+            }
+            <div class="upload__actions">
+              <label class="btn btn--soft btn--sm">
+                <i class="pi pi-upload"></i> رفع صورة
+                <input type="file" accept="image/*" hidden (change)="onImage($event, 'image')" />
+              </label>
+              @if (form.controls.image.value) {
+                <button type="button" class="btn btn--danger btn--sm" (click)="clearImage('image')">
+                  <i class="pi pi-trash"></i> إزالة
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>صورة المميزات</label>
+          <div class="upload">
+            @if (form.controls.featuresImage.value) {
+              <img
+                class="preview"
+                [src]="form.controls.featuresImage.value"
+                alt="معاينة صورة المميزات"
+              />
+            } @else {
+              <div class="preview preview--empty"><i class="pi pi-image"></i></div>
+            }
+            <div class="upload__actions">
+              <label class="btn btn--soft btn--sm">
+                <i class="pi pi-upload"></i> رفع صورة
+                <input
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  (change)="onImage($event, 'featuresImage')"
+                />
+              </label>
+              @if (form.controls.featuresImage.value) {
+                <button
+                  type="button"
+                  class="btn btn--danger btn--sm"
+                  (click)="clearImage('featuresImage')"
+                >
+                  <i class="pi pi-trash"></i> إزالة
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Features -->
+      <h3 class="section-title">المميزات</h3>
+      <div class="list-editor">
+        <ng-container
+          *ngTemplateOutlet="
+            stringList;
+            context: { arr: features, placeholder: 'مثال: بناء ألعاب بسيطة' }
+          "
+        />
+      </div>
+
+      <!-- 5. Projects -->
+      <h3 class="section-title">المشاريع</h3>
+      <div class="repeat-list" formArrayName="projects">
+        @for (proj of projects.controls; track $index; let i = $index) {
+          <div class="repeat-card" [formGroupName]="i">
+            <div class="repeat-card__head">
+              <strong>مشروع {{ i + 1 }}</strong>
+              <button type="button" class="icon-btn" (click)="removeProject(i)" aria-label="حذف المشروع">
+                <i class="pi pi-trash"></i>
+              </button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>اسم المشروع</label>
+                <input type="text" formControlName="title" />
+              </div>
+
+              <div class="field">
+                <label>صورة المشروع</label>
+                <div class="upload upload--sm">
+                  @if (proj.get('image')?.value) {
+                    <img class="preview" [src]="proj.get('image')?.value" alt="معاينة المشروع" />
+                  } @else {
+                    <div class="preview preview--empty"><i class="pi pi-image"></i></div>
+                  }
+                  <div class="upload__actions">
+                    <label class="btn btn--soft btn--sm">
+                      <i class="pi pi-upload"></i> رفع
+                      <input
+                        type="file"
+                        accept="image/*"
+                        hidden
+                        (change)="onProjectImage($event, i)"
+                      />
+                    </label>
+                    @if (proj.get('image')?.value) {
+                      <button
+                        type="button"
+                        class="btn btn--danger btn--sm"
+                        (click)="clearProjectImage(i)"
+                      >
+                        إزالة
+                      </button>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <div class="field field--full">
+                <label>وصف المشروع</label>
+                <textarea rows="2" formControlName="description"></textarea>
+              </div>
+            </div>
+          </div>
+        }
+        <button type="button" class="btn btn--soft btn--sm" (click)="addProject()">
+          <i class="pi pi-plus"></i> إضافة مشروع
+        </button>
+      </div>
+
+      <!-- 6. Learning journey -->
+      <h3 class="section-title">رحلة التعلم</h3>
+      <div class="repeat-list" formArrayName="learningJourney">
+        @for (step of journey.controls; track $index; let i = $index) {
+          <div class="repeat-card" [formGroupName]="i">
+            <div class="repeat-card__head">
+              <strong>
+                <i [class]="step.get('icon')?.value"></i>
+                المرحلة {{ i + 1 }}
+              </strong>
+              <button type="button" class="icon-btn" (click)="removeStep(i)" aria-label="حذف المرحلة">
+                <i class="pi pi-trash"></i>
+              </button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>عنوان المرحلة</label>
+                <input type="text" formControlName="title" />
+              </div>
+
+              <div class="field">
+                <label>الأيقونة</label>
+                <select formControlName="icon">
+                  @for (ic of iconOptions; track ic) {
+                    <option [value]="ic">{{ ic.replace('pi pi-', '') }}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="field field--full">
+                <label>الوصف</label>
+                <textarea rows="2" formControlName="description"></textarea>
+              </div>
+            </div>
+          </div>
+        }
+        <button type="button" class="btn btn--soft btn--sm" (click)="addStep()">
+          <i class="pi pi-plus"></i> إضافة مرحلة
+        </button>
+      </div>
+
+      <!-- 7. Requirements -->
+      <h3 class="section-title">المتطلبات</h3>
+      <div class="form-grid">
+        <div class="field field--full">
+          <label for="previousExperience">الخبرة السابقة</label>
+          <textarea id="previousExperience" rows="2" formControlName="previousExperience"></textarea>
+        </div>
+
+        <div class="field">
+          <label>الأجهزة المطلوبة</label>
+          <ng-container
+            *ngTemplateOutlet="
+              stringList;
+              context: { arr: devices, placeholder: 'مثال: جهاز كمبيوتر أو لابتوب' }
+            "
+          />
+        </div>
+
+        <div class="field">
+          <label>التقنيات</label>
+          <ng-container
+            *ngTemplateOutlet="
+              stringList;
+              context: { arr: technologies, placeholder: 'مثال: Scratch' }
+            "
+          />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn--ghost" (click)="cancel()">إلغاء</button>
+        <button type="submit" class="btn btn--primary btn-main">
+          {{ editing() ? 'حفظ التعديلات' : 'إضافة البرنامج' }}
+        </button>
+      </div>
+    </form>
+  }
+
+  <!-- Programs list -->
+  @if (programs().length) {
+    <div class="programs-grid">
+      @for (program of programs(); track program.value) {
+        <article class="program-card shadow">
+          <div class="program-card__top">
+            <span class="program-card__icon"><i [class]="program.icon" class="pi"></i></span>
+            <span class="badge">{{ program.level }}</span>
+          </div>
+
+          <h3>{{ program.title }}</h3>
+          <p class="program-card__desc">{{ program.description }}</p>
+
+          <ul class="meta">
+            <li><i class="pi pi-users"></i> {{ program.ageLabel }}</li>
+            <li><i class="pi pi-clock"></i> {{ program.duration }}</li>
+            <li><i class="pi pi-wallet"></i> {{ program.price }} ج.م</li>
+          </ul>
+
+          <div class="program-card__actions">
+            <button type="button" class="btn shadow btn-main" (click)="openEdit(program)">
+              <i class="pi pi-pencil"></i> تعديل
+            </button>
+            <button type="button" class="btn btn--danger shadow" (click)="deleteProgram(program)">
+              <i class="pi pi-trash"></i> حذف
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="panel empty">
+      <i class="pi pi-book"></i>
+      <h3>لا توجد برامج بعد</h3>
+      <p>ابدأ بإضافة أول برنامج تعليمي للأكاديمية.</p>
+      <button type="button" class="btn btn--primary btn-main" (click)="openAdd()">
+        إضافة برنامج
+      </button>
+    </div>
+  }
+</section>
