@@ -1,0 +1,497 @@
+/* =========================
+   Header
+========================= */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  .icon {
+    font-size: 35px;
+    align-self: baseline;
+    background-color: #e9e6fd;
+    border-radius: 15px;
+    padding: 5px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4524b2;
+  }
+
+  .content {
+    h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #302b45;
+      margin-bottom: 5px;
+    }
+
+    p {
+      color: #9994a6;
+      font-size: 13px;
+      margin: 0;
+    }
+  }
+}
+
+/* =========================
+   Statistics Cards
+========================= */
+
+.col-3 {
+  .Task_card {
+    background: #fff;
+    border: 1px solid #eaeaf0;
+    border-radius: 18px;
+    padding: 25px;
+    min-height: 160px;
+    height: 100%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+    }
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 30px;
+    font-weight: bold;
+  }
+
+  .card-content {
+    h5 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #38334d;
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-size: 12px;
+      color: #9994a6;
+      margin: 0;
+    }
+  }
+}
+
+.late,
+.Done,
+.inprogress,
+.all {
+  .card-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    color: #fff;
+  }
+}
+
+.late .card-icon {
+  background-color: #ff0015;
+}
+
+.Done .card-icon {
+  background-color: #3bb979;
+}
+
+.inprogress .card-icon {
+  background-color: #ffc107;
+}
+
+.all .card-icon {
+  background-color: #4524b2;
+}
+
+/* =========================
+   Tasks Section
+========================= */
+
+.tasks-section {
+  direction: rtl;
+  margin-top: 10px;
+}
+
+/* =========================
+   Toolbar
+========================= */
+
+.tasks-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #eeeef5;
+  border-radius: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-btn {
+  border: 1px solid #eeeef5;
+  background: #fff;
+  color: #77758b;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  transition: 0.3s;
+
+  &:hover,
+  &.active {
+    background: #f0edff;
+    color: #492bb5;
+    border-color: transparent;
+  }
+}
+
+.tasks-search {
+  position: relative;
+  flex: 1;
+  min-width: 130px;
+
+  i {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 13px;
+  }
+
+  input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: #fafafd;
+    padding: 9px 32px 9px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+}
+
+.sort-btn {
+  background: #fff;
+  border: 1px solid #eeeef5;
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #77758b;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* =========================
+   Task Item
+========================= */
+
+.task-item {
+  background: #fff;
+  border: 1px solid #eeeef5;
+  border-radius: 13px;
+  padding: 15px 12px;
+  margin-bottom: 12px;
+  min-height: 112px;
+  box-shadow: 0 3px 12px rgba(30, 25, 80, 0.025);
+  transition: 0.3s;
+
+  .row {
+    direction: rtl;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(30, 25, 80, 0.07);
+  }
+}
+
+/* =========================
+   Task Action
+========================= */
+
+.task-action {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-btn {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 5px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 0.3s;
+
+  &.primary,
+  &.success {
+    background: #4524b2;
+    color: #fff;
+  }
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.task-progress {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  span {
+    font-size: 10px;
+    font-weight: 700;
+    color: #48415f;
+  }
+
+  .progress {
+    flex: 1;
+    height: 5px;
+    background: #eeeafa;
+    border-radius: 20px;
+    margin: 0;
+  }
+
+  .progress-bar {
+    background: #4c2ab9;
+    border-radius: 20px;
+  }
+}
+
+/* =========================
+   Task Status
+========================= */
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.task-status {
+  width: 100%;
+  text-align: center;
+  padding: 5px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+
+  &.pending {
+    background: #fff3df;
+    color: #d99b36;
+  }
+
+  &.completed {
+    background: #e4f8ee;
+    color: #259d68;
+  }
+
+  &.not-started {
+    background: #ffeded;
+    color: #dc6969;
+  }
+}
+
+.task-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+
+  > span:first-child {
+    font-size: 10px;
+    color: #9994a6;
+  }
+
+  strong {
+    font-size: 11px;
+    color: #514b66;
+    white-space: nowrap;
+
+    i {
+      color: #77718d;
+      margin-left: 3px;
+    }
+  }
+}
+
+.remaining {
+  font-size: 10px;
+  font-weight: 600;
+
+  &.warning {
+    color: #d99b36;
+  }
+
+  &.danger {
+    color: #dc6969;
+  }
+
+  &.success-text {
+    color: #259d68;
+  }
+}
+
+/* =========================
+   Task Details
+========================= */
+
+.task-details {
+  min-width: 0;
+  text-align: right;
+
+  h5 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #38334d;
+    margin-bottom: 6px;
+  }
+
+  p {
+    font-size: 11px;
+    color: #777187;
+    margin-bottom: 6px;
+  }
+
+  > span {
+    display: block;
+    font-size: 10px;
+    color: #9994a6;
+    line-height: 1.7;
+  }
+}
+
+/* =========================
+   Favorite
+========================= */
+
+.task-favorite {
+  color: #8b859f;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+
+  &:hover {
+    color: #e9ad36;
+  }
+}
+
+/* =========================
+   Task Images
+========================= */
+
+.task-image {
+  width: 65px;
+  height: 65px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &.scratch {
+    background: #f1edff;
+  }
+
+  &.html {
+    background: #fff0ee;
+  }
+
+  &.javascript {
+    background: #fff8c9;
+  }
+
+  &.python {
+    background: #edf5ff;
+  }
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 1200px) {
+  .tasks-toolbar {
+    gap: 8px;
+  }
+
+  .filter-tabs {
+    flex-wrap: wrap;
+  }
+
+  .task-image {
+    width: 55px;
+    height: 55px;
+  }
+
+  .task-item {
+    padding: 12px 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tasks-toolbar {
+    align-items: stretch;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .tasks-search {
+    flex-basis: 100%;
+  }
+
+  .task-item {
+    .row {
+      row-gap: 12px;
+    }
+
+    .task-details {
+      order: -1;
+    }
+
+    .task-favorite {
+      display: none;
+    }
+
+    .task-info {
+      align-items: flex-start;
+    }
+
+    .task-meta {
+      align-items: flex-start;
+    }
+  }
+}

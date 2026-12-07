@@ -1,1 +1,228 @@
-<p>homework works!</p>
+<div class="container-fluid">
+  <div class="row flex-column">
+    <div class="col-12">
+      <!-- Header -->
+      <div class="header mb-4">
+        <div class="icon">
+          <i class="bi bi-list-check"></i>
+        </div>
+        <div class="content">
+          <h3>مهامي الدراسية</h3>
+          <p>تابع مهامك الدراسية وتحقق من تقدمك</p>
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="row g-3 mb-4">
+        <div class="col-3">
+          <div class="Task_card late">
+            <div class="card-header">
+              <div class="card-number">
+                {{ statistics().overdueTasks }}
+              </div>
+              <div class="card-icon">
+                <i class="bi bi-clock"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <h5>متأخرة</h5>
+              <p>تحتاج إلى التسليم</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-3">
+          <div class="Task_card Done">
+            <div class="card-header">
+              <div class="card-number">
+                {{ statistics().completedTasks }}
+              </div>
+              <div class="card-icon">
+                <i class="bi bi-check-circle"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <h5>مكتملة</h5>
+              <p>مهام تم إنجازها</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-3">
+          <div class="Task_card inprogress">
+            <div class="card-header">
+              <div class="card-number">
+                {{ statistics().inProgressTasks }}
+              </div>
+              <div class="card-icon">
+                <i class="bi bi-hourglass-split"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <h5>قيد التنفيذ</h5>
+              <p>مهام قيد العمل</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-3">
+          <div class="Task_card all">
+            <div class="card-header">
+              <div class="card-number">
+                {{ statistics().totalTasks }}
+              </div>
+              <div class="card-icon">
+                <i class="bi bi-list-check"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <h5>إجمالي المهام</h5>
+              <p>كل المهام الموكلة إليك</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Tasks Section -->
+      <div class="tasks-section">
+        <!-- Toolbar -->
+        <div class="tasks-toolbar">
+          <div class="filter-tabs">
+            <button
+              class="filter-btn"
+              [class.active]="activeFilter() === 'all'"
+              (click)="setFilter('all')"
+            >
+              الكل
+            </button>
+
+            <button
+              class="filter-btn"
+              [class.active]="activeFilter() === 'not-started'"
+              (click)="setFilter('not-started')"
+            >
+              لم تبدأ
+            </button>
+
+            <button
+              class="filter-btn"
+              [class.active]="activeFilter() === 'in-progress'"
+              (click)="setFilter('in-progress')"
+            >
+              قيد التنفيذ
+            </button>
+
+            <button
+              class="filter-btn"
+              [class.active]="activeFilter() === 'completed'"
+              (click)="setFilter('completed')"
+            >
+              مكتملة
+            </button>
+
+            <button
+              class="filter-btn"
+              [class.active]="activeFilter() === 'overdue'"
+              (click)="setFilter('overdue')"
+            >
+              متأخرة
+            </button>
+          </div>
+
+          <div class="tasks-search">
+            <i class="bi bi-search"></i>
+
+            <input
+              type="text"
+              placeholder="ابحث في الواجبات..."
+              [value]="searchValue()"
+              (input)="searchValue.set($any($event.target).value)"
+            />
+          </div>
+        </div>
+
+        @for (task of filteredTasks(); track task.id) {
+          <div class="task-item">
+            <div class="row align-items-center g-3 flex-row-reverse">
+              <!-- Action -->
+              <div class="col-2">
+                <div class="task-action">
+                  <button class="task-btn primary">
+                    <i class="bi bi-arrow-left"></i>
+                    متابعة المهمة
+                  </button>
+
+                  <div class="task-progress">
+                    <span>{{ task.progress }}%</span>
+
+                    <div class="progress">
+                      <div class="progress-bar" [style.width.%]="task.progress"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Status -->
+              <div class="col-2">
+                <div class="task-info">
+                  <div
+                    class="task-status"
+                    [ngClass]="{
+                      pending: task.status === 'in-progress',
+                      completed: task.status === 'completed',
+                      overdue: task.status === 'overdue',
+                      'not-started': task.status === 'not-started',
+                    }"
+                  >
+                    {{ getStatusLabel(task.status) }}
+                  </div>
+
+                  <div class="task-meta">
+                    <span>موعد التسليم</span>
+
+                    <strong>
+                      <i class="bi bi-calendar-event"></i>
+                      {{ task.dueDate }}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Details -->
+              <div class="col-6">
+                <div class="task-details">
+                  <h5>{{ task.taskName }}</h5>
+
+                  <p>{{ task.pathName }} - {{ task.studentLevel }}</p>
+
+                  <span>
+                    {{ task.taskDescription }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Favorite -->
+              <div class="col-1">
+                <div class="task-favorite" (click)="toggleFavorite(task.id)">
+                  <i class="bi" [ngClass]="task.isFavorite ? 'bi-star-fill' : 'bi-star'"> </i>
+                </div>
+              </div>
+
+              <!-- Image -->
+              <div class="col-1">
+                <div class="task-image">
+                  <img [src]="task.image" [alt]="task.taskName" />
+                </div>
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <div class="text-center p-4">
+            <i class="bi bi-inbox fs-1"></i>
+            <h5>لا توجد مهام</h5>
+            <p>لم يتم العثور على مهام مطابقة لبحثك</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
