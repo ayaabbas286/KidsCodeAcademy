@@ -16,15 +16,41 @@ interface Stat {
   styleUrl: './dashboard.css',
 })
 export class Dashboard {
+  private auth = inject(AuthService);
+  name = this.auth.name;
 
-    name = inject(AuthService).name;
-
+  studentsCount = this.auth.getStudents().length;
+  instructorsCount = this.auth.getInstructors().length;
   // All numbers below are fake for now. Later they will come from the backend.
   stats: Stat[] = [
-    { title: 'إجمالي الطلاب', value: 248, note: '↑ 12% هذا الشهر', icon: 'pi pi-users', theme: 'blue' },
-    { title: 'المدرّسون', value: 18, note: '14 مدرس نشط', icon: 'pi pi-user', theme: 'green' },
-    { title: 'المجموعات', value: 24, note: '6 مجموعات جديدة', icon: 'pi pi-sitemap', theme: 'orange' },
-    { title: 'البرامج التعليمية', value: 8, note: '3 برامج متاحة', icon: 'pi pi-book', theme: 'purple' },
+    {
+      title: 'إجمالي الطلاب',
+      value: this.studentsCount,
+      note: '↑ 12% هذا الشهر',
+      icon: 'pi pi-users',
+      theme: 'blue',
+    },
+    {
+      title: 'المدرّسون',
+      value: this.instructorsCount,
+      note: '14 مدرس نشط',
+      icon: 'pi pi-user',
+      theme: 'green',
+    },
+    {
+      title: 'المجموعات',
+      value: 24,
+      note: '6 مجموعات جديدة',
+      icon: 'pi pi-sitemap',
+      theme: 'orange',
+    },
+    {
+      title: 'البرامج التعليمية',
+      value: 8,
+      note: '3 برامج متاحة',
+      icon: 'pi pi-book',
+      theme: 'purple',
+    },
   ];
 
   // Student growth (one number per month, max 100)
@@ -57,10 +83,38 @@ export class Dashboard {
   donutGradient = this.buildGradient();
 
   latestStudents = [
-    { name: 'محمد أحمد', initials: 'MA', color: '#8a9cff', program: 'المستكشف الصغير', date: '28 نوفمبر 2026', status: 'active' },
-    { name: 'سارة محمود', initials: 'SM', color: '#c58bff', program: 'المبرمج المبتدئ', date: '27 نوفمبر 2026', status: 'active' },
-    { name: 'عمر خالد', initials: 'OK', color: '#ff9d6b', program: 'Web Development', date: '26 نوفمبر 2026', status: 'review' },
-    { name: 'ليلى مصطفى', initials: 'LM', color: '#3fcf9b', program: 'Game Development', date: '25 نوفمبر 2026', status: 'active' },
+    {
+      name: 'محمد أحمد',
+      initials: 'MA',
+      color: '#8a9cff',
+      program: 'المستكشف الصغير',
+      date: '28 نوفمبر 2026',
+      status: 'active',
+    },
+    {
+      name: 'سارة محمود',
+      initials: 'SM',
+      color: '#c58bff',
+      program: 'المبرمج المبتدئ',
+      date: '27 نوفمبر 2026',
+      status: 'active',
+    },
+    {
+      name: 'عمر خالد',
+      initials: 'OK',
+      color: '#ff9d6b',
+      program: 'Web Development',
+      date: '26 نوفمبر 2026',
+      status: 'review',
+    },
+    {
+      name: 'ليلى مصطفى',
+      initials: 'LM',
+      color: '#3fcf9b',
+      program: 'Game Development',
+      date: '25 نوفمبر 2026',
+      status: 'active',
+    },
   ];
 
   upcomingSessions = [

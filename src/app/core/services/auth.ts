@@ -58,6 +58,30 @@ export class AuthService {
     const saved = localStorage.getItem('user');
     return saved ? JSON.parse(saved).name : '';
   }
+  getInstructors(): RegisterData[] {
+    return this.getUsers().filter((u) => u.role === 'instructor');
+  }
+  removeInstructor(email: string): void {
+    const users = this.getUsers().filter(
+      (u) => !(u.role === 'instructor' && u.email.toLowerCase() === email.toLowerCase()),
+    );
+
+    localStorage.setItem('users', JSON.stringify(users));
+  }
+
+  getStudents(): RegisterData[]{
+    return this.getUsers().filter((u)=> u.role === 'student')
+  }
+
+   removeStudent(email: string): void {
+    const users = this.getUsers().filter(
+      (u) => !(u.role === 'student' && u.email.toLowerCase() === email.toLowerCase()),
+    );
+
+    localStorage.setItem('users', JSON.stringify(users));
+  }
+
+
   private saveSession(name: string, email: string, role: Role): void {
     localStorage.setItem('user', JSON.stringify({ name, email, role }));
   }

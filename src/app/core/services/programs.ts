@@ -3,11 +3,11 @@ import { Program } from '../../models/program';
 
 @Service()
 export class Programs {
-  private readonly programs: Program[] = [
+  private readonly defaults: Program[] = [
     {
       title: 'المستكشف الصغير',
       value: 'little',
-      icon: 'pi-face-smile',
+      icon: 'pi pi-face-smile',
       ageRange: '5-8',
       ageLabel: '5 - 8 سنوات',
       classStyle: 'explorer',
@@ -72,7 +72,7 @@ export class Programs {
     {
       title: 'المبرمج المبتدئ',
       value: 'beginner',
-      icon: 'pi-user',
+      icon: 'pi pi-user',
       ageRange: '8-10',
       ageLabel: '8 - 10 سنوات',
       description: 'يبدأ الطفل هنا رحلته مع البرمجة عبر مشاريع بسيطة وتجارب ممتعة تناسب عمره',
@@ -145,7 +145,7 @@ export class Programs {
     {
       title: 'المبرمج المبدع',
       value: 'creative',
-      icon: 'pi-star',
+      icon: 'pi pi-star',
       ageRange: '10-13',
       ageLabel: '10 - 13 سنة',
       description:
@@ -220,7 +220,7 @@ export class Programs {
     {
       title: 'المبرمج المحترف',
       value: 'advanced',
-      icon: 'pi-trophy',
+      icon: 'pi pi-trophy',
       ageRange: '13-16',
       ageLabel: '13 - 16 سنة',
       description: 'برنامج شامل لإعداد طفلك لسوق العمل المستقبلي من خلال مشاريع وتقنيات حديثة',
@@ -293,7 +293,33 @@ export class Programs {
       level: 'متقدم',
     },
   ];
+  private programs: Program[] = this.load();
 
+  private load(): Program[] {
+    try {
+      const saved = localStorage.getItem('programs');
+      return saved ? (JSON.parse(saved) as Program[]) : [...this.defaults];
+    } catch {
+      return [...this.defaults];
+    }
+  }
+  private save(): void {
+    localStorage.setItem('programs', JSON.stringify(this.programs));
+  }
+  update(value: string, changes: Partial<Program>): void {
+    this.programs = this.programs.map((p) => (p.value === value ? { ...p, ...changes } : p));
+
+    this.save();
+  }
+  add(program: Program): void {
+    this.programs = [...this.programs, program];
+    this.save();
+  }
+
+  remove(value: string): void {
+    this.programs = this.programs.filter((p) => p.value !== value);
+    this.save();
+  }
   getAll() {
     return this.programs;
   }
