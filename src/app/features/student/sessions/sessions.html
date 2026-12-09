@@ -1,1 +1,184 @@
-<p>sessions works!</p>
+<section class="my-classes-page" dir="rtl">
+  <div class="container-fluid">
+    <!-- Welcome Header -->
+    <div class="welcome-banner">
+      <div class="welcome-content">
+        <div class="welcome-icon">
+          <i class="bi bi-calendar2-week-fill"></i>
+        </div>
+
+        <div>
+          <h2>حصصي</h2>
+          <p>مراجعة جميع الحصص الخاصة بك</p>
+        </div>
+      </div>
+
+      <div class="welcome-illustration">
+        <i class="bi bi-journal-bookmark-fill"></i>
+        <i class="bi bi-calendar-check-fill"></i>
+      </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="classes-statistics">
+      <div class="stat-item monthly-stat">
+        <div class="stat-icon">
+          <i class="bi bi-calendar3"></i>
+        </div>
+
+        <div class="stat-info">
+          <h3>{{ totalSessions() }}</h3>
+          <p>إجمالي الحصص</p>
+        </div>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <div class="stat-item attendance-stat">
+        <div class="progress-circle" [style.--progress]="attendancePercentage() + '%'">
+          <span>{{ attendancePercentage() }}%</span>
+        </div>
+
+        <div class="stat-info">
+          <h4>نسبة الحضور</h4>
+          <p>{{ attendedSessions() }} من {{ attendedSessions() + cancelledSessions() }} حصة</p>
+        </div>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <div class="stat-item achievement-stat">
+        <div class="achievement-info">
+          <h4>الحصص القادمة</h4>
+          <p>{{ upcomingSessions() }} حصة في انتظارك</p>
+        </div>
+
+        <div class="trophy-icon">
+          <i class="bi bi-trophy-fill"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="classes-tabs-wrapper">
+      <ul class="nav nav-pills classes-tabs">
+        <li class="nav-item">
+          <button
+            class="nav-link"
+            [class.active]="activeTab() === 'all'"
+            (click)="changeTab('all')"
+          >
+            <i class="bi bi-calendar3"></i>
+            جميع الحصص
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button
+            class="nav-link"
+            [class.active]="activeTab() === 'upcoming'"
+            (click)="changeTab('upcoming')"
+          >
+            <i class="bi bi-clock"></i>
+            الحصص القادمة
+            <span class="tab-count">{{ upcomingSessions() }}</span>
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button
+            class="nav-link"
+            [class.active]="activeTab() === 'previous'"
+            (click)="changeTab('previous')"
+          >
+            <i class="bi bi-check-circle"></i>
+            الحصص السابقة
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Sessions Content -->
+    <div class="classes-content">
+      <div class="classes-list">
+        @for (session of filteredSessions(); track session.id) {
+          <div class="class-card">
+            <!-- Subject -->
+            <div class="class-subject">
+              <div class="subject-icon">
+                <i [class]="session.subjectIcon"></i>
+              </div>
+
+              <div class="subject-info">
+                <span class="class-status" [ngClass]="getStatusClass(session.status)">
+                  <span></span>
+                  {{ getStatusLabel(session.status) }}
+                </span>
+
+                <h4>{{ session.subjectName }}</h4>
+
+                <p>{{ session.teacherName }}</p>
+              </div>
+            </div>
+
+            <!-- Details -->
+            <div class="class-details">
+              <div class="detail-item">
+                <span>
+                  <i class="bi bi-calendar3"></i>
+                  التاريخ
+                </span>
+
+                <h5>
+                  {{ session.startAt | date: 'dd MMMM yyyy' : '' : 'ar-EG' }}
+                </h5>
+
+                <small>
+                  {{ session.startAt | date: 'EEEE' : '' : 'ar-EG' }}
+                </small>
+              </div>
+
+              <div class="detail-item">
+                <span>
+                  <i class="bi bi-clock"></i>
+                  الوقت
+                </span>
+
+                <h5>
+                  {{ session.startAt | date: 'hh:mm a' : '' : 'ar-EG' }}
+                </h5>
+              </div>
+
+              <div class="detail-item">
+                <span>
+                  <i class="bi bi-hourglass-split"></i>
+                  المدة
+                </span>
+
+                <h5>
+                  {{ session.startAt | date: 'hh:mm a' : '' : 'ar-EG' }}
+                  -
+                  {{ session.endAt | date: 'hh:mm a' : '' : 'ar-EG' }}
+                </h5>
+              </div>
+            </div>
+
+            <!-- Action -->
+            <div class="class-action">
+              <button class="details-btn">
+                عرض التفاصيل
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-sessions">
+            <i class="bi bi-calendar-x"></i>
+            <h4>لا توجد حصص</h4>
+            <p>لا توجد حصص متاحة في هذا القسم حالياً.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
