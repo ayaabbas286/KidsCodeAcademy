@@ -1,6 +1,10 @@
 import { Component, computed, signal } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule, DatePipe, registerLocaleData } from '@angular/common';
+
+import localeAr from '@angular/common/locales/ar-EG';
 import { ISession, SessionStatus, SessionTab } from '../../../models/sessions';
+
+registerLocaleData(localeAr);
 
 @Component({
   selector: 'app-sessions',
